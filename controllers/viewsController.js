@@ -1,3 +1,4 @@
+const AppError = require('../utils/appError');
 const catchAsync = require('../utils/catchAsync');
 const Tour = require('./../models/tourModel');
 
@@ -20,9 +21,19 @@ exports.getTour = catchAsync(async (req, res, next) => {
     select: 'review rating user'
   });
 
+  if (!tour) {
+    return next(new AppError('There is no tour with that name', 404));
+  }
+
   res.status(200).render('tour', {
     title: `${tour.name} tour`,
     tour,
     mapboxToken: process.env.MAPBOX_TOKEN
   });
 });
+
+exports.getLoginForm = (req, res) => {
+  res.status(200).render('login', {
+    title: `Log into your account`
+  });
+};
